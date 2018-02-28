@@ -4,11 +4,15 @@ the interfaces with the Gazebo implementation.
 
 To make the tutorials:
 
-``make tutorials``
+```
+cd <path-to-collision-benchmark>/build
+make tutorials
+```
 
 ### Transfering a world state
 
-The tutorial in the file [transfer_world_state.cc](tutorials/transfer_world_state.cc)
+The tutorial in the file
+[transfer_world_state.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/transfer_world_state.cc)
 shows how to use the basic interface of **PhysicsWorldBase**.
 It demonstartes how to load worlds form an SDF file and
 set the worlds to a certain state. Two worlds will be loaded, then the state
@@ -54,7 +58,7 @@ set to the rubble world state (a message like *"Now starting to set the world
 to the rubble state"* should also be printed in the terminal)
 
 Please refer to the code in
-[transfer_world_state.cc](tutorials/transfer_world_state.cc),
+[transfer_world_state.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/transfer_world_state.cc),
 which contains detailed documentation about how this is achieved.
 
 ### To come: More tutorials

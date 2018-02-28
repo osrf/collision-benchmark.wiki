@@ -3,7 +3,7 @@ interface. This way several physics engines operating under the same interface c
 together and compared.
 
 The main interface of the API can be found in
-[PhysicsWorld.hh](collision_benchmark/PhysicsWorld.hh).
+[PhysicsWorld.hh](https://github.com/osrf/collision-benchmark/blob/master/collision_benchmark/PhysicsWorld.hh).
 There are a few classes which provide different interfaces, each depending
 on other template types. The main class which puts most
 of the interfaces together is **PhysicsWorld**. However for accessing a world,
@@ -12,7 +12,7 @@ a pointer of only one of the interfaces may be required
 
 There are the following abstract (pure virtual) interfaces which define different sets of
 functionalities in relation to simulated worlds, all defined in
-[PhysicsWorld.hh](collision_benchmark/PhysicsWorld.hh):
+[PhysicsWorld.hh](https://github.com/osrf/collision-benchmark/blob/master/collision_benchmark/PhysicsWorld.hh):
 
 *   **PhysicsWorldBaseInterface** is the most basic interface which does not depend on template types.
     This interface is as independent of the underlying physics engine as possible. It provides the most
