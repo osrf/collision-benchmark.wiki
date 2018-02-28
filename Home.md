@@ -1,5 +1,3 @@
-# Collision benchmark framework
-
 This package provides a test framework for collision and physics engines.
 
 The framework offers an API which acts as a general interface to any physics
