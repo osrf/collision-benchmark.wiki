@@ -15,7 +15,7 @@ cd <path-to-collision-benchmark>/build
 make tutorials
 ```
 
-### Transfering a world state
+# Transfering a world state
 
 The tutorial in the file
 [transfer_world_state.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/transfer_world_state.cc)
@@ -119,7 +119,7 @@ which contains detailed documentation about how this is achieved.
 
 
 
-### Using the MultipleWorldsServer
+# Using the MultipleWorldsServer
 
 The tutorial in 
 [tutorials/multiple_words_server.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/multiple_worlds_server.cc)
@@ -146,6 +146,8 @@ along with detailed documentation.
   // load all worlds
   for (... all world files ...)
   {
+    // ...
+
     g_server->Load(worldfile, enginesToLoad, worldNamePrefix);
   }
 
@@ -156,12 +158,12 @@ along with detailed documentation.
   while (true)
   {
     int numSteps = 1;
-    worldManager->Update(num); 
+    worldManager->Update(numSteps); 
   }
 ```
 
-You have now implemented a multiple worlds server similar to the one
-described in [this wiki](Simulating-multiple-worlds)!
+You have now implemented a multiple worlds server very similar to the one
+described in the [Simulating multiple worlds wiki](Simulating-multiple-worlds)!
 
 **Starting the tutorial**
 
@@ -178,4 +180,139 @@ to switch between the worlds:
 
 ```
 gzclient --gui-client-plugin libcollision_benchmark_gui.so
+```
+
+# Using the gtest framework to write tests
+
+To make automated tests using gtest and the collision_benchmark framework,
+we can use the support provided by 
+[MultipleWorldsTestFramework](https://github.com/osrf/collision-benchmark/blob/master/test/MultipleWorldsTestFramework.hh).
+Note however that this helper for testing only supports gazebo physics engines
+because it offers mainly convenience functions which instantiate gazebo
+engines. It also supports the starting of gzclient for interactive tests.
+A more general test framework can be implemented, but that hasn't been done yet
+as it was not required at the time.
+
+You can find the source for this tutorial in
+[tutorials/gtest_TEST.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/gtest_TEST.cc)
+It simply loads two worlds with sample shapes and ensures there is access to
+the world manager. Using the world manager, you can access all worlds and create
+your individual tests.
+
+The example test function loads two shapes, one box and one cylinder,
+and adds them to the worlds. All supported gazebo physics engines are loaded.
+
+```cpp
+//////////////////////////////////////////////////////////////////////////////
+// Example for physics engine testing.
+// Creates two shapes and adds them to the worlds.
+TEST_F(MyTest, ExampleTest)
+{
+  // get all supported physics engines
+  std::set<std::string> engines =
+    collision_benchmark::GetSupportedPhysicsEngines();
+  // make sure there are at least two supported engines
+  ASSERT_GE(engines.size(), 2)
+    << "Need at least two physics engines";
+
+  // run test on all engines
+  std::vector<std::string> selectedEngines;
+  selectedEngines.insert(selectedEngines.end(), engines.begin(), engines.end());
+
+  // Create shape 1
+  std::string modelName1 = "model1";
+  Shape::Ptr shape1(PrimitiveShape::CreateBox(2, 2, 2));
+  // Create shape 2
+  std::string modelName2 = "model2";
+  Shape::Ptr shape2(PrimitiveShape::CreateCylinder(1, 3));
+
+  // Running the test in interactive mode will also bring up gzclient
+  bool interactive = true;
+  InitMultipleEngines(selectedEngines, interactive);
+
+  // Get the world manager
+  ASSERT_NE(GetServer(), nullptr) << "Could not create and start server";
+  GzWorldManager::Ptr worldManager = GetServer()->GetWorldManager();
+  ASSERT_NE(worldManager.get(), nullptr) << "No valid world manager created";
+
+  // load the two shapes into the world
+  LoadShape(shape1, modelName1);
+  LoadShape(shape2, modelName2);
+
+  // ...
+  // Do your tests here
+  // ...
+
+  // if you run the test in interactive mode, gzclient will not have
+  // been loaded by the time this test finishes, so we will end the
+  // test only once the client is closed.
+  if (interactive)
+  {
+    // GetMultipleWorlds() returns the GazeboMultipleWorlds instance
+    // which runs as the server. This class supports a client in addition
+    // to a server, just like gazebo starts both gzserver and gzclient.
+    while (GetMultipleWorlds()->IsClientRunning())
+    {
+      gazebo::common::Time::MSleep(100);
+    }
+  }
+}
+
+```
+
+To write your own tests using the gtest framework you will need to 
+have your source in the ``<collision_benchmark>`` build tree (e.g. a subdirectory
+such as *tutorials*). The explanation why is given at the end of this
+tutorial, as it may not be of immediate interest.
+
+**Starting the tutorial**
+
+```
+cd <collision-benchmark>/build
+./tutorials/gtest_test
+```
+
+The example uses the interactive mode, so gzclient will be brought up.
+When you close the client, the test concludes.
+This is just a simple example so you can use this as a template to create
+your own tests.
+
+**Why do I need my source in theh collision-benchmark build tree?**
+
+This is because you will need to use the same compile flags for gtest which
+were used to compile 
+[MultipleWorldsTestFramework.cc](https://github.com/osrf/collision-benchmark/blob/master/test/MultipleWorldsTestFramework.cc).
+
+In future changes, alternative solutions may be supported. All test files can already
+be installed by running cmake with ``-DENABLE_TEST_INSTALL``, but unless you
+are using a custom install directory, there may be conflicts with existing
+gtest headers on your system. Furthermore, support has to be added for you to
+compile with the same flags, i.e. a proper collision_benchmarkConfig.cmake has
+to be added which provides you the right flags. 
+
+**Making my own test subdirectory**
+
+To make your own test subdirectory, proceed as follows.
+
+```bash
+cd <collison-benchmark>
+mkdir mytest
+```
+
+Add the following CMakeLists.txt to your ``mytest`` directory:
+
+```cmake
+add_executable(mytest <YOUR_SOURCE_FILE>.cc)
+target_link_libraries(mytest
+collision_benchmark collision_benchmark_test gtest gmock)
+#add_test(MyGTestTest mytest)
+```
+If you uncomment the ``add_test`` then the test is going to be executed
+along with all other tests at the ``make test`` command.
+
+Now Open ``<collision-benchmark>/CMakeLists.txt`` and add the following line
+after the other ``add_subdirectory`` directives:
+
+```cmake
+add_subdirectory(mytest) 
 ```
