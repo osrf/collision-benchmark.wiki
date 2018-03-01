@@ -40,6 +40,12 @@ The test can also be set to save all the failure cases to *.world* files, which
 can be opened for inspection at a later point.
 However the default is to not write any files.
 
+Run the tests from the ``collision_benchmark/build/test`` directory:
+
+```
+cd <collision_benchmark>/build/test
+```
+
 To run the test:
 
 ```

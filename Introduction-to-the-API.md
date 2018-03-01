@@ -107,9 +107,6 @@ The collision_benchmark framework provides utilities to manage multiple worlds
 and help with the testing process.
 
 * **MirrorWorld** can be set to mirror a ``PhysicsWorld``.
-  Because this is only a mirror to another *original* world,
-  manipulation of the original world is not be possible via this interface.
-  It is only possible to *view* or *read* the original world in the mirror.
   The ``MirrorWorld`` can be useful for scenarios such as visualization of a
   world. The mirror can easily be switched to display a different world, so if
   the visualization displays the mirror world, it is easy to switch the

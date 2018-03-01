@@ -43,7 +43,7 @@ which is a world with quite a bit of movement in it because the rubble collapses
 ```cpp
   // Very high-level access via PhysicsWorldBaseInterface
   PhysicsWorldBaseInterface::Ptr world1(gazeboWorld1);
-  PhysicsWorldBaseInterface::Ptr world2(gazeboWorld1);
+  PhysicsWorldBaseInterface::Ptr world2(gazeboWorld2);
 
   // High-level state-dependent access via PhysicsWorldStateInterface
   // using gazebo::physics::WorldState
@@ -65,7 +65,6 @@ show the rubble world after a while, when the state of the second world has
 been assigned to the first.
 
 ```cpp
-
 // main simulation loop
 while (...)
 {
@@ -96,7 +95,7 @@ states as well. Please look at the source code for that.
 
 ```
 cd <collision-benchmark>/build
-./transfer_world_state
+./tutorials/transfer_world_state
 ```
 
 You will receive a command line prompt when the tutorial is ready to start.
@@ -115,9 +114,68 @@ set to the rubble world state (a message like *"Now starting to set the world
 to the rubble state"* should also be printed in the terminal)
 
 Please refer to the code in
-[transfer_world_state.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/transfer_world_state.cc),
+[tutorials/transfer_world_state.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/transfer_world_state.cc),
 which contains detailed documentation about how this is achieved.
 
-### To come: More tutorials
 
-**TODO: Add simple tutorials using MultipleWorldsServer and the WorldManager**
+
+### Using the MultipleWorldsServer
+
+The tutorial in 
+[tutorials/multiple_words_server.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/multiple_worlds_server.cc)
+shows you how to use the ``MultipleWorldsServer``, and along with it how to use
+``WorldManager`` to update all worlds.
+
+We will create the ``GazeboMultipleWorldsServer`` and start it.
+Then we will use the ``WorldManager`` interfacing all worlds to load 
+world files with a selection of physics engines, and enter the main loop
+which will update all worlds. The following snippet is a very simplified
+extract of the source which you can find in 
+[tutorials/multiple_words_server.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/multiple_worlds_server.cc)
+along with detailed documentation.
+
+```cpp
+  ...
+
+  // create the server
+  g_server.reset(new GazeboMultipleWorldsServer(...));
+
+  // start the server
+  g_server->Start(... args ...);
+
+  // load all worlds
+  for (... all world files ...)
+  {
+    g_server->Load(worldfile, enginesToLoad, worldNamePrefix);
+  }
+
+  // get the world manager
+  GzWorldManager::Ptr worldManager = g_server->GetWorldManager();
+
+  // enter main loop
+  while (true)
+  {
+    int numSteps = 1;
+    worldManager->Update(num); 
+  }
+```
+
+You have now implemented a multiple worlds server similar to the one
+described in [this wiki](Simulating-multiple-worlds)!
+
+**Starting the tutorial**
+
+```
+cd <collision-benchmark>/build
+./tutorials/multiple_worlds
+```
+
+The example source loads up the rubble world using ODE and Bullet 
+(adjust the source code if you would like to change that).
+
+You may view the loaded worlds using *gzclient* with the GUI providing controls
+to switch between the worlds:
+
+```
+gzclient --gui-client-plugin libcollision_benchmark_gui.so
+```

@@ -38,10 +38,10 @@ However, only exactly two shapes are supported, regardless what type.
 
 **Starting the test**
 
-Run the tests from your build directory:
+Run the tests from your ``build/test`` directory:
 
 ```
-cd <collision-benchmark-dir>/build
+cd <collision-benchmark-dir>/build/test
 ```
 
 To start the test:
