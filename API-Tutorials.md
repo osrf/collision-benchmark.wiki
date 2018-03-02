@@ -15,7 +15,13 @@ cd <path-to-collision-benchmark>/build
 make tutorials
 ```
 
-# Transfering a world state
+List of tutorials:
+
+* [Using the PhysicsWorld API](#using-the-physicsworld-api)
+* [Using the MultipleWorldsServer](#using-the-multipleworldsserver)
+* [Using the gtest framework to write tests](#using-the-gtest-framework-to-write-tests)
+
+# Using the PhysicsWorld API 
 
 The tutorial in the file
 [transfer_world_state.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/transfer_world_state.cc)
@@ -197,10 +203,17 @@ You can find the source for this tutorial in
 [tutorials/gtest_TEST.cc](https://github.com/osrf/collision-benchmark/blob/master/tutorials/gtest_TEST.cc)
 It simply loads two worlds with sample shapes and ensures there is access to
 the world manager. Using the world manager, you can access all worlds and create
-your individual tests.
+your individual tests. 
 
 The example test function loads two shapes, one box and one cylinder,
 and adds them to the worlds. All supported gazebo physics engines are loaded.
+Then the first model is moved in circles for a number of iterations
+using WorldManager to set the model state to the same position in all worlds.
+The test further ensures that the model in fact is at the same pose
+in all worlds.
+
+The tutorial source code contains the full test code. The test below only
+shows how the two shapes are added.
 
 ```cpp
 //////////////////////////////////////////////////////////////////////////////
@@ -240,7 +253,7 @@ TEST_F(MyTest, ExampleTest)
   LoadShape(shape2, modelName2);
 
   // ...
-  // Do your tests here
+  // Tests are done here, see the tutorial source 
   // ...
 
   // if you run the test in interactive mode, gzclient will not have
