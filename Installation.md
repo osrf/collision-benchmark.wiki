@@ -63,24 +63,15 @@ The following PR's are still open on the Gazebo default branch for the collision
 While the **patches are not mandatory** for the collision_benchmark framework,
 they do help to avoid some issues.
 
-- [PR 2657](https://bitbucket.org/osrf/gazebo/pull-requests/2657): problems with transport. This may result in the client not showing the most up-to-date version of the simulation, particularly becoming aparent in the static tests (described later).
 - [PR 2709](https://bitbucket.org/osrf/gazebo/pull-requests/2709): ODE contact points not constantly displayed.
 
 Patches to the PRs are provided in the repository until they have been merged or the issues otherwise resolved.
 
-You may *either* use the following gazebo branch which has had the patches applied:
-
-```
-cd <your-gazebo-source-dir>
-hg checkout applied-patches-2657-2709
-```
-
-*Or* you can apply the patches yourself:
+You can apply the patches yourself:
 
 ```
 cd <your-gazebo-source-dir>
 <possibly create a branch for your applied patches>
-hg import <path-to-collision-benchmark>/patches/gazebo-transport-patch-pr-2657.patch.diff
 hg import <path-to-collision-benchmark>/patches/gazebo-patch-pr-2709.patch.diff
 ```
 
