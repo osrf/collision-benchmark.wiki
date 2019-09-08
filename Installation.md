@@ -3,7 +3,7 @@
 You will reqiure following development packages:
 
 * Gazebo: currently only the newest version compiled from source (default branch) has been tested.
-* FCL 0.5 (for DART support). See next section for installation including a patch.
+* FCL >= 0.5 (for DART support). See next section for installation including a patch.
 * Assimp
 * libvtk (recommended libvtk 6)
 * Optional: Bullet, Dart or Simbody if you would like to compile support for it.
@@ -57,25 +57,9 @@ make
 make install
 ```
 
-#### Gazebo patches, compilation & setup
+#### Gazebo compilation & setup
 
-The following PR's are still open on the Gazebo default branch for the collision benchmark framework.
-While the **patches are not mandatory** for the collision_benchmark framework,
-they do help to avoid some issues.
-
-- [PR 2709](https://bitbucket.org/osrf/gazebo/pull-requests/2709): ODE contact points not constantly displayed.
-
-Patches to the PRs are provided in the repository until they have been merged or the issues otherwise resolved.
-
-You can apply the patches yourself:
-
-```
-cd <your-gazebo-source-dir>
-<possibly create a branch for your applied patches>
-hg import <path-to-collision-benchmark>/patches/gazebo-patch-pr-2709.patch.diff
-```
-
-And then build and install your gazebo source as usual.
+Build and install gazebo (version > 8) from source as usual.
 
 ```
 cd build
