@@ -28,14 +28,13 @@ The easiest is to add support for Bullet (before compilation of Gazebo):
 ### Source compilation with patches
 
 While the collision framework was developed, a number of issues were found
-which were mostly resolved, except a few that are still open. Until they
-have been resolved, you will need to apply patches to your gazebo source.
+which were mostly resolved, except one with FCL is still open. 
 While the framework still works without applying the patches, you may run into
 issues related to the following.
 
-#### FCL patch (only required for Dart support)
+#### Apply FCL patch and compile (only required for Dart support)
 
-This collision_benchmark test framework was developed with the fcl branch
+This collision_benchmark test framework was initially developed with the fcl branch
 fcl-0.5 (required for Dart-6 support in Gazebo).
 An issue found is described in [fcl PR 213](https://github.com/flexible-collision-library/fcl/pull/213).
 To install FCL 0.5 with the patch applied:
