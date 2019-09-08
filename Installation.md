@@ -58,7 +58,7 @@ make install
 
 #### Gazebo compilation & setup
 
-Build and install gazebo (version > 8) from source as usual.
+Build and install gazebo (version >= 10) from source as usual.
 
 ```
 cd build
